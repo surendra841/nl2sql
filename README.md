@@ -1,6 +1,8 @@
 # Autonomous NL2SQL & Analytics Engine
 
-A recruiter-focused portfolio project that converts natural language business questions into safe PostgreSQL queries, executes them on Supabase, and returns tabular insights, charts, and plain-English business summaries.
+Live Demo: https://chat2sql.streamlit.app/
+
+Multi-agent text-to-SQL analytics platform that converts natural language into safe PostgreSQL queries with charts and business insights.
 
 ## What this project demonstrates
 
