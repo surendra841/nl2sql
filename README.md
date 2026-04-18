@@ -1,36 +1,74 @@
 # Autonomous NL2SQL & Analytics Engine
 
-Live Demo: https://chat2sql.streamlit.app/
+![Homepage](assets/homepage.png)
 
-Multi-agent text-to-SQL analytics platform that converts natural language into safe PostgreSQL queries with charts and business insights.
+### Live Demo
+https://chat2sql.streamlit.app/
 
-## What this project demonstrates
+## Overview
 
-- Multi-agent NL2SQL workflow
-- SQL guardrails using SQLGlot
-- Self-correction loop for failed SQL
-- PostgreSQL analytics on Supabase
-- Plotly-based BI visualizations
-- Streamlit-based interactive UI
-- Modular project structure
+An intelligent analytics platform that converts natural language business questions into safe PostgreSQL queries, executes them on Supabase, and returns visual insights with business summaries.
 
-## Features
+Designed with modular architecture, SQL guardrails, self-correction workflows, and production-style deployment patterns.
 
-- Ask questions in plain English
-- Route intent before SQL generation
-- Generate PostgreSQL queries with Groq LLM
-- Review SQL before execution
-- Validate SQL using SQLGlot
-- Retry failed SQL with self-correction agent
-- Render charts automatically where relevant
-- Generate business insight summaries
-- Download query results as CSV
-- View recent query history
-- Inspect correction/debug trail
+---
+
+## Key Features
+
+- Multi-agent query orchestration
+- Natural language to PostgreSQL conversion
+- SQL validation using SQLGlot
+- Self-healing retry workflows
+- Plotly analytics visualizations
+- Supabase PostgreSQL backend
+- Streamlit interactive UI
+- CSV export
+- Query history
+- Modular Python codebase
+
+---
+
+## Demo Screenshot
+
+![Demo](assets/demo-query.png)
+
+---
+
+## Example Questions
+
+- Top 10 customers by total revenue
+- Revenue by category
+- Monthly sales trend
+- Delivered vs shipped orders count
+- Top payment methods by order count
+- Average revenue by customer segment
+
+---
+
+## Architecture
+
+```text
+User Question
+   ↓
+Router Agent
+   ↓
+SQL Generator Agent
+   ↓
+SQL Reviewer Agent
+   ↓
+SQL Guardrails
+   ↓
+Supabase PostgreSQL
+   ↓
+Charts + Business Insight
+```
+
+---
 
 ## Tech Stack
 
-- Groq
+- Python
+- Groq API
 - Llama 3.3 70B Versatile
 - Supabase PostgreSQL
 - Streamlit
@@ -39,125 +77,55 @@ Multi-agent text-to-SQL analytics platform that converts natural language into s
 - Plotly
 - Pandas
 
+---
+
 ## Project Structure
 
 ```text
 nl2sql/
 │── app.py
 │── requirements.txt
-│── .env.example
 │── README.md
-│── .gitignore
+│── .env.example
 │
-├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── db.py
-│   ├── schema.py
-│   ├── ui.py
-│   │
-│   ├── agents/
-│   │   ├── __init__.py
-│   │   ├── router.py
-│   │   ├── sql_generator.py
-│   │   ├── sql_reviewer.py
-│   │   ├── sql_fixer.py
-│   │   └── insight_generator.py
-│   │
-│   ├── services/
-│   │   ├── __init__.py
-│   │   ├── llm_service.py
-│   │   ├── sql_validator.py
-│   │   ├── executor.py
-│   │   └── chart_service.py
-│   │
-│   └── utils/
-│       └── __init__.py
+├── assets/
+│   ├── homepage.png
+│   └── demo-query.png
+│
+└── src/
+    ├── agents/
+    ├── services/
+    ├── config.py
+    ├── db.py
+    ├── schema.py
+    └── ui.py
 ```
 
-## Dataset
+---
 
-This project uses an e-commerce orders dataset loaded into Supabase and normalized into these tables:
-
-- customers
-- products
-- orders
-
-## Example Questions
-
-- Top 10 customers by total revenue
-- Monthly sales trend
-- Revenue by category
-- Delivered vs shipped orders count
-- Top payment methods by order count
-- Average revenue by customer segment
-
-## Architecture Flow
-
-1. User enters a business question.
-2. Router agent identifies intent and chart preference.
-3. SQL generator agent creates a PostgreSQL query.
-4. SQL reviewer agent checks and improves the query.
-5. SQL validator enforces SELECT-only safe execution.
-6. Executor runs the query on Supabase.
-7. Self-correction agent retries if the query fails.
-8. Insight agent summarizes the result in business language.
-9. Plotly renders the visualization.
-
-## Setup
-
-### 1. Clone the repo
+## Run Locally
 
 ```bash
-git clone <your-repo-url>
+git clone <repo-url>
 cd nl2sql
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-### 4. Configure environment
-
-Create a `.env` file using `.env.example`.
-
-### 5. Run the app
-
-```bash
 streamlit run app.py
 ```
 
-## Environment Variables
+---
 
-Create a `.env` file with values like these:
+## Engineering Highlights
 
-```env
-DB_HOST=your-supabase-host
-DB_PORT=5432
-DB_NAME=postgres
-DB_USER=postgres
-DB_PASSWORD=your-password
+- Multi-agent query orchestration
+- Safe SQL generation with validation guardrails
+- Self-correction execution workflows
+- Real-time analytics visualization
+- Cloud-hosted PostgreSQL integration
+- Modular Python application design
 
-GROQ_API_KEY=your-groq-api-key
-GROQ_MODEL=llama-3.3-70b-versatile
-```
+---
 
-## Notes
+## Author
 
-- This is a minified portfolio implementation of a broader NL2SQL + BI system design.
-- The project focuses on safe SQL generation, explainable analytics flow, and recruiter-visible engineering quality.
-- For portfolio honesty, this repository demonstrates the minified version of the system architecture, not the full production-scale implementation.
+Surendra  
+AI Engineer | Generative AI | LLM Applications | Data Engineering
